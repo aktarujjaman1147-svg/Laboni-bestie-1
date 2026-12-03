@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>প্রিয় লাবুনি — একটা বিশেষ বন্ধুত্বের প্রস্তাব</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts for Elegant Bengali Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Galada&family=Hind+Siliguri:wght@300;400;500;600;700&family=Noto+Serif+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Canvas Confetti for Celebration -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        /* Custom Typography & Base Styling */
+        body {
+            font-family: 'Hind Siliguri', sans-serif;
+            background: linear-gradient(135deg, #fff5f7 0%, #fef9e7 45%, #f3e8ff 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: #334155;
+            scroll-behavior: smooth;
+        }
+
+        .font-display {
+            font-family: 'Galada', cursive;
+        }
+
+        .font-serif-bn {
+            font-family: 'Noto Serif Bengali', serif;
+        }
+
+        /* Floating Background Particles */
+        .floating-particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 0;
+            animation: floatUp linear infinite;
+            opacity: 0.45;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(105vh) rotate(0deg) scale(0.8);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.5;
+            }
+            85% {
+                opacity: 0.5;
+            }
+            100% {
+                transform: translateY(-10vh) rotate(360deg) scale(1.1);
+                opacity: 0;
+            }
+        }
+
+        /* Envelope Animation */
+        .envelope-wrapper {
+            perspective: 1000px;
+        }
+
+        .envelope-card {
+            transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.4s ease;
+        }
+
+        .envelope-card:hover {
+            transform: translateY(-6px) scale(1.01);
+            box-shadow: 0 25px 50px -12px rgba(244, 114, 182, 0.25);
+        }
+
+        /* Smooth Reveal Animations */
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(25px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .fade-in-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Gentle Pulse Glow */
+        @keyframes pulseGlow {
+            0%, 100% {
+                box-shadow: 0 0 0 0 rgba(236, 72, 153, 0.4);
+            }
+            50% {
+                box-shadow: 0 0 0 14px rgba(236, 72, 153, 0);
+            }
+        }
+
+        .btn-glow {
+            animation: pulseGlow 2.2s infinite;
+        }
+
+        /* Certificate Border Pattern */
+        .certificate-border {
+            background: linear-gradient(white, white) padding-box,
+                        linear-gradient(135deg, #f472b6, #fbbf24, #a855f7) border-box;
+            border: 4px solid transparent;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #fff1f2;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #f9a8d4;
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="relative selection:bg-pink-200 selection:text-pink-900">
+
+    <!-- Floating Decorative Sparkles Container -->
+    <div id="particles-container" aria-hidden="true"></div>
+
+    <!-- Sound Toggle Button (Top Right) -->
+    <button id="sound-toggle" 
+            onclick="toggleSound()" 
+            class="fixed top-4 right-4 z-50 bg-white/80 backdrop-blur-md border border-pink-200 text-pink-600 px-3.5 py-2 rounded-full shadow-sm hover:bg-pink-50 transition-all flex items-center gap-1.5 text-sm font-medium"
+            title="মিষ্টি সাউন্ড চালু/বন্ধ করুন">
+        <span id="sound-icon">🔔</span>
+        <span id="sound-label" class="hidden sm:inline">সাউন্ড চালু</span>
+    </button>
+
+    <!-- Main Container -->
+    <main class="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+
+        <!-- ========================================== -->
+        <!-- SECTION 1: HERO / WELCOME ENVELOPE         -->
+        <!-- ========================================== -->
+        <section id="hero-section" class="min-h-[85vh] flex flex-col items-center justify-center text-center py-6">
+            <div class="envelope-wrapper w-full max-w-lg">
+                <div class="envelope-card bg-white/85 backdrop-blur-xl rounded-3xl p-7 sm:p-10 shadow-xl border border-pink-100 relative overflow-hidden">
+                    <!-- Decorative Top Ribbon -->
+                    <div class="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-pink-400 via-amber-300 to-purple-400"></div>
+                    
+                    <!-- Badge -->
+                    <div class="inline-flex items-center gap-2 bg-pink-50 border border-pink-200 text-pink-600 px-4 py-1.5 rounded-full text-sm font-medium mb-6">
+                        <span>✨</span>
+                        <span>৩ বছরের বন্ধুত্বের এক বিশেষ চিঠি</span>
+                    </div>
+
+                    <!-- Greeting -->
+                    <h1 class="font-display text-4xl sm:text-5xl text-transparent bg-clip-text bg-gradient-to-r from-pink-600 via-rose-500 to-purple-600 mb-3 leading-tight py-1">
+                        প্রিয় লাবুনি আক্তার,
+                    </h1>
+                    
+                    <p class="text-slate-600 text-base sm:text-lg leading-relaxed mb-6">
+                        কেমন আছো তুমি? আজ তোমাকে সাধারণ কোনো মেসেজ নয়, বরং মনের ভেতর জমে থাকা ছোট্ট একটা কথা জানানোর জন্য এই বিশেষ আয়োজন।
+                    </p>
+
+                    <!-- Sender Box -->
+                    <div class="bg-gradient-to-r from-amber-50/80 to-pink-50/80 rounded-2xl p-4 mb-8 border border-amber-100/80">
+                        <p class="text-sm text-slate-500 mb-1">পাঠিয়েছে</p>
+                        <p class="font-serif-bn font-bold text-lg text-slate-800">তোমার বন্ধু, আকাশ 🌤️</p>
+                    </div>
+
+                    <!-- Start Button -->
+                    <button onclick="startJourney()" 
+                            class="btn-glow w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-pink-500 via-rose-500 to-purple-500 hover:from-pink-600 hover:to-purple-600 text-white font-semibold text-lg rounded-2xl shadow-lg transform transition active:scale-95 flex items-center justify-center gap-2 mx-auto cursor-pointer">
+                        <span>চিঠিটা খুলে দেখো</span>
+                        <span class="text-xl">💌</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- MAIN STORY CONTENT (Revealed on Click)     -->
+        <!-- ========================================== -->
+        <div id="story-content" class="hidden space-y-14 sm:space-y-20 pt-6 pb-16">
+
+            <!-- ========================================== -->
+            <!-- SECTION 2: SINGLE HEARTFELT LETTER         -->
+            <!-- ========================================== -->
+            <section class="fade-in-up">
+                <div class="bg-white/92 backdrop-blur-xl rounded-3xl p-7 sm:p-11 shadow-xl border border-pink-100 relative overflow-hidden">
+                    <!-- Subtle Decorative Corner Accent -->
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-gradient-to-bl from-pink-100/60 to-transparent rounded-bl-full pointer-events-none"></div>
+                    <div class="absolute bottom-0 left-0 w-32 h-32 bg-gradient-to-tr from-amber-100/60 to-transparent rounded-tr-full pointer-events-none"></div>
+
+                    <!-- Letter Header -->
+                    <div class="flex items-center justify-between border-b border-pink-100 pb-4 mb-6">
+                        <span class="inline-flex items-center gap-1.5 text-xs font-bold tracking-wide text-pink-600 bg-pink-50 px-3.5 py-1.5 rounded-full">
+                            <span>✍️</span>
+                            <span>মনের কথা</span>
+                        </span>
+                        <span class="text-xs sm:text-sm text-slate-400 font-medium">৩ বছরের স্মৃতি ও অনুভূতি</span>
+                    </div>
+
+                    <!-- Letter Salutation -->
+                    <h2 class="font-serif-bn text-xl sm:text-2xl font-bold text-slate-800 mb-5">
+                        প্রিয় লাবুনি,
+                    </h2>
+
+                    <!-- Continuous Heartfelt Letter Body -->
+                    <div class="font-serif-bn text-slate-700 text-base sm:text-lg leading-relaxed sm:leading-loose space-y-5 text-justify">
+                        <p>
+                            দেখতে দেখতে আমাদের পরিচয়ের প্রায় তিনটা বছর কেটে গেল। অথচ পেছনে ফিরে তাকালে মনে হয়, এই তো সেদিন আমাদের সাধারণভাবে কথা বলা শুরু হয়েছিল। সময়ের সাথে সাথে সামান্য পরিচয় থেকে কখন যে তুমি আমার জীবনের খুব গুরুত্বপূর্ণ একজন মানুষ হয়ে উঠেছ, তা হয়তো আলাদা করে বলে বোঝানো সম্ভব নয়।
+                        </p>
+                        <p>
+                            এই দীর্ঘ তিন বছরে আমি দেখেছি, মানুষ হিসেবে তুমি কতটা সুন্দর মনের অধিকারী। আমার যত আবোল-তাবোল কথা, মন খারাপের মুহূর্ত কিংবা ছোটখাটো আনন্দ—সবকিছুই তুমি খুব ধৈর্য নিয়ে শুনেছ এবং পাশে থেকেছ। তোমার সাথে কথা বললে আলাদা কোনো সংকোচ কাজ করে না, একদম নিজের মতো করে সব কথা শেয়ার করা যায়। আজকের এই সময়ে এমন একজন বিশ্বস্ত ও ভালো মনের মানুষ পাশে পাওয়া সত্যিই অনেক বড় ভাগ্যের ব্যাপার।
+                        </p>
+                        <p>
+                            গত তিন বছর ধরে আমরা শুধু 'বন্ধু' পরিচয়েই আছি। কিন্তু আমার মনে হয়, আমাদের এই বোঝাপড়া, বিশ্বাস আর সুন্দর সম্পর্কটা সাধারণ বন্ধুত্বের চেয়েও অনেক বেশি গভীর। তাই আর শুধু সাধারণ বন্ধু হয়ে নয়, আমি চাই আমাদের এই সম্পর্কটাকে একটা বিশেষ নাম দিতে।
+                        </p>
+                    </div>
+
+                    <!-- Letter Sign-off -->
+                    <div class="mt-8 pt-5 border-t border-pink-100/80 flex items-center justify-between">
+                        <span class="text-2xl">🌸✨</span>
+                        <div class="text-right">
+                            <p class="text-xs text-slate-400">ইতি,</p>
+                            <p class="font-serif-bn font-bold text-lg text-pink-600">তোমার আকাশ</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================== -->
+            <!-- SECTION 3: THE BEST FRIEND PROPOSAL        -->
+            <!-- ========================================== -->
+            <section id="proposal-section" class="fade-in-up">
+                <div class="bg-white/95 backdrop-blur-xl rounded-3xl p-7 sm:p-10 shadow-2xl border-2 border-pink-200 text-center relative overflow-hidden">
+                    <!-- Decorative Background Glow -->
+                    <div class="absolute -top-20 -right-20 w-44 h-44 bg-pink-200/40 rounded-full blur-2xl pointer-events-none"></div>
+                    <div class="absolute -bottom-20 -left-20 w-44 h-44 bg-purple-200/40 rounded-full blur-2xl pointer-events-none"></div>
+
+                    <div class="text-4xl sm:text-5xl mb-4 animate-bounce">🤝✨</div>
+                    
+                    <span class="inline-block text-xs font-bold tracking-wider uppercase text-rose-600 bg-rose-50 border border-rose-200 px-3.5 py-1 rounded-full mb-3">
+                        একটা বিশেষ প্রশ্ন...
+                    </span>
+
+                    <h2 class="font-serif-bn text-2xl sm:text-3xl font-bold text-slate-800 leading-snug mb-4">
+                        লাবুনি, সাধারণ বন্ধুত্বের গণ্ডি পেরিয়ে আজ থেকে কি তুমি আমার অফিসিয়াল <span class="text-pink-600 underline decoration-wavy decoration-pink-300">'বেস্ট ফ্রেন্ড'</span> হবে?
+                    </h2>
+
+                    <p class="text-slate-600 text-sm sm:text-base max-w-lg mx-auto mb-8 leading-relaxed">
+                        কথা দিচ্ছি—সুখে-দুঃখে, হাসি-কান্নায়, আর যেকোনো প্রয়োজনে একজন সত্যিকারের বেস্ট ফ্রেন্ড হয়ে সবসময় তোমার পাশে থাকবো। 🌻
+                    </p>
+
+                    <!-- Playful Message Box when clicking "Think about it" -->
+                    <div id="tease-message" class="hidden mb-6 bg-amber-50 border border-amber-200 text-amber-800 px-4 py-3 rounded-2xl text-sm font-medium transition-all">
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-4 relative min-h-[110px] sm:min-h-[64px]">
+                        <!-- YES BUTTON -->
+                        <button id="yes-btn"
+                                onclick="acceptProposal()"
+                                class="w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-pink-500 via-rose-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 text-white font-bold text-lg rounded-2xl shadow-lg hover:shadow-pink-300/50 transform transition-all duration-200 active:scale-95 cursor-pointer z-10">
+                            হ্যাঁ, অবশ্যই! 🤗💖
+                        </button>
+
+                        <!-- PLAYFUL NO / THINK BUTTON -->
+                        <button id="think-btn"
+                                onclick="handleThinkClick()"
+                                class="w-full sm:w-auto px-6 py-3.5 bg-slate-100 hover:bg-slate-200 text-slate-600 font-medium text-base rounded-2xl border border-slate-200 transition-all duration-200 cursor-pointer">
+                            একটু ভেবে দেখি... 🤔
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================== -->
+            <!-- SECTION 5: CELEBRATION & CERTIFICATE       -->
+            <!-- ========================================== -->
+            <section id="celebration-section" class="hidden scroll-mt-8">
+                <div class="certificate-border rounded-3xl p-6 sm:p-10 shadow-2xl text-center relative overflow-hidden bg-white">
+                    
+                    <!-- Top Celebration Icon -->
+                    <div class="text-5xl mb-3">🎉🏆🎉</div>
+                    
+                    <span class="inline-block bg-gradient-to-r from-pink-500 to-purple-600 text-white text-xs font-bold px-4 py-1.5 rounded-full tracking-wide uppercase mb-4 shadow-xs">
+                        অফিসিয়াল ঘোষণা
+                    </span>
+
+                    <h2 class="font-display text-3xl sm:text-5xl text-pink-600 mb-2 py-1">
+                        Best Friends Forever!
+                    </h2>
+                    
+                    <p class="text-slate-500 text-sm mb-6">
+                        দীর্ঘ ৩ বছরের বন্ধুত্বের পর আজ থেকে আনুষ্ঠানিকভাবে স্বীকৃত
+                    </p>
+
+                    <!-- Names Box -->
+                    <div class="bg-gradient-to-r from-pink-50 via-amber-50 to-purple-50 rounded-2xl p-6 border border-pink-100 mb-6">
+                        <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-5">
+                            <div class="text-center">
+                                <p class="font-serif-bn font-bold text-2xl sm:text-3xl text-slate-800">আকাশ</p>
+                                <span class="text-xs text-pink-600 font-medium">বেস্ট ফ্রেন্ড #১</span>
+                            </div>
+                            
+                            <div class="w-10 h-10 rounded-full bg-white shadow-sm flex items-center justify-center text-xl border border-pink-100">
+                                🤝
+                            </div>
+                            
+                            <div class="text-center">
+                                <p class="font-serif-bn font-bold text-2xl sm:text-3xl text-slate-800">লাবুনি আক্তার</p>
+                                <span class="text-xs text-purple-600 font-medium">বেস্ট ফ্রেন্ড #২</span>
+                            </div>
+                        </div>
+
+                        <div class="mt-5 pt-4 border-t border-pink-200/60 flex flex-wrap items-center justify-center gap-4 text-xs sm:text-sm text-slate-600">
+                            <span>📅 তারিখ: <strong id="current-date" class="text-slate-800"></strong></span>
+                            <span>•</span>
+                            <span>⏳ পরিচয়: <strong class="text-slate-800">৩+ বছর</strong></span>
+                            <span>•</span>
+                            <span>🌟 স্ট্যাটাস: <strong class="text-pink-600">অফিসিয়াল বেস্ট ফ্রেন্ড</strong></span>
+                        </div>
+                    </div>
+
+                    <!-- Heartfelt Thank You Note from Akash -->
+                    <div class="bg-slate-50 rounded-2xl p-5 text-left border border-slate-100 mb-7">
+                        <p class="font-serif-bn text-slate-700 text-sm sm:text-base leading-relaxed">
+                            "ধন্যবাদ লাবুনি! আমার এই ছোট্ট অনুরোধটা রাখার জন্য মন থেকে অনেক অনেক ধন্যবাদ। আজ থেকে তুমি আমার শুধু বান্ধবী না, আমার সবচেয়ে কাছের বেস্ট ফ্রেন্ড। আমাদের এই বন্ধুত্ব যেন সারাজীবন এমনই সুন্দর আর অটুট থাকে।"
+                        </p>
+                        <p class="text-right font-serif-bn font-bold text-pink-600 mt-3 text-sm">
+                            — তোমার বেস্ট ফ্রেন্ড, আকাশ 💙
+                        </p>
+                    </div>
+
+                    <!-- Interactive Celebration Buttons -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+                        <button onclick="fireConfetti()" 
+                                class="w-full sm:w-auto px-6 py-3 bg-pink-500 hover:bg-pink-600 text-white font-semibold rounded-xl shadow-md transition active:scale-95 cursor-pointer">
+                            আবার সেলিব্রেট করো 🎊
+                        </button>
+                        <button onclick="copyCertificateText()" 
+                                class="w-full sm:w-auto px-6 py-3 bg-purple-100 hover:bg-purple-200 text-purple-800 font-semibold rounded-xl transition active:scale-95 cursor-pointer">
+                            মেসেজ কপি করো 📋
+                        </button>
+                    </div>
+                    
+                    <p id="copy-feedback" class="text-xs text-emerald-600 font-medium mt-3 hidden">
+                        ✅ কপি হয়েছে! এখন আকাশকে পাঠিয়ে দাও!
+                    </p>
+                    <p class="text-xs text-slate-400 mt-4">
+                        💡 টিপস: এই পেজটার একটা স্ক্রিনশট নিয়ে আকাশকে পাঠিয়ে দাও!
+                    </p>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="relative z-10 text-center py-6 text-xs text-slate-500">
+        তৈরি করা হয়েছে শুধুমাত্র <span class="font-semibold text-pink-600">লাবুনি আক্তার</span>-এর জন্য • ভালোবাসা ও শ্রদ্ধায় <span class="font-semibold text-slate-700">আকাশ</span>
+    </footer>
+
+    <script>
+        // ==========================================
+        // 1. WEB AUDIO API FOR GENTLE CHIMES (No external links)
+        // ==========================================
+        let soundEnabled = true;
+        let audioCtx = null;
+
+        function initAudio() {
+            if (!audioCtx) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AudioContext();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function playGentleChime(type = 'soft') {
+            if (!soundEnabled) return;
+            try {
+                initAudio();
+                const now = audioCtx.currentTime;
+
+                if (type === 'celebrate') {
+                    // Happy ascending arpeggio chord
+                    const notes = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6
+                    notes.forEach((freq, i) => {
+                        const osc = audioCtx.createOscillator();
+                        const gain = audioCtx.createGain();
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(freq, now + i * 0.1);
+                        
+                        gain.gain.setValueAtTime(0.001, now + i * 0.1);
+                        gain.gain.exponentialRampToValueAtTime(0.15, now + i * 0.1 + 0.05);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.1 + 0.6);
+
+                        osc.connect(gain);
+                        gain.connect(audioCtx.destination);
+                        osc.start(now + i * 0.1);
+                        osc.stop(now + i * 0.1 + 0.65);
+                    });
+                } else if (type === 'boop') {
+                    // Playful gentle boop
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(380, now);
+                    osc.frequency.exponentialRampToValueAtTime(260, now + 0.15);
+
+                    gain.gain.setValueAtTime(0.12, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.2);
+                } else {
+                    // Soft bell chime
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(659.25, now); // E5
+                    osc.frequency.exponentialRampToValueAtTime(880, now + 0.15); // A5
+
+                    gain.gain.setValueAtTime(0.1, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.5);
+                }
+            } catch (e) {
+                // Ignore audio errors if blocked by browser policy
+            }
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            const icon = document.getElementById('sound-icon');
+            const label = document.getElementById('sound-label');
+            if (soundEnabled) {
+                icon.textContent = '🔔';
+                label.textContent = 'সাউন্ড চালু';
+                playGentleChime('soft');
+            } else {
+                icon.textContent = '🔕';
+                label.textContent = 'সাউন্ড বন্ধ';
+            }
+        }
+
+        // ==========================================
+        // 2. FLOATING BACKGROUND SPARKLES
+        // ==========================================
+        function createFloatingParticles() {
+            const container = document.getElementById('particles-container');
+            const symbols = ['✨', '🌸', '💫', '💛', '🦋', '🌟'];
+            const count = 16;
+
+            for (let i = 0; i < count; i++) {
+                const el = document.createElement('div');
+                el.className = 'floating-particle select-none';
+                el.textContent = symbols[i % symbols.length];
+                el.style.left = Math.random() * 95 + 'vw';
+                el.style.fontSize = (Math.random() * 14 + 14) + 'px';
+                el.style.animationDuration = (Math.random() * 12 + 12) + 's';
+                el.style.animationDelay = (Math.random() * 10) + 's';
+                container.appendChild(el);
+            }
+        }
+
+        // ==========================================
+        // 3. START JOURNEY & SCROLL REVEAL
+        // ==========================================
+        function startJourney() {
+            playGentleChime('soft');
+            const hero = document.getElementById('hero-section');
+            const story = document.getElementById('story-content');
+
+            hero.classList.remove('min-h-[85vh]');
+            hero.classList.add('py-4');
+            story.classList.remove('hidden');
+
+            // Scroll smoothly to story content
+            setTimeout(() => {
+                story.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                triggerScrollAnimations();
+            }, 100);
+        }
+
+        function triggerScrollAnimations() {
+            const elements = document.querySelectorAll('.fade-in-up');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.12 });
+
+            elements.forEach(el => observer.observe(el));
+        }
+
+        function highlightCard(card) {
+            playGentleChime('soft');
+            card.classList.add('ring-2', 'ring-pink-400', 'bg-pink-50/60');
+            setTimeout(() => {
+                card.classList.remove('ring-2', 'ring-pink-400', 'bg-pink-50/60');
+            }, 600);
+        }
+
+        // ==========================================
+        // 4. PLAYFUL "LET ME THINK" INTERACTION
+        // ==========================================
+        let thinkCount = 0;
+        const teaseMessages = [
+            "আরে ৩ বছর তো ভাবলা, আর কত ভাববা! এবার হ্যাঁ বলে দাও 😄",
+            "অপশন কিন্তু আসলে একটাই—'হ্যাঁ, অবশ্যই!' 😉✨",
+            "বেস্ট ফ্রেন্ড হলে চকলেট আর ট্রিট কিন্তু ফ্রি! এবার রাজি হও 🍫🥳",
+            "এই বাটনটা আর কাজ করবে না, সোজা বাম পাশের 'হ্যাঁ' বাটনে চাপ দাও! 😂💖"
+        ];
+
+        function handleThinkClick() {
+            playGentleChime('boop');
+            const teaseBox = document.getElementById('tease-message');
+            const yesBtn = document.getElementById('yes-btn');
+            const thinkBtn = document.getElementById('think-btn');
+
+            teaseBox.classList.remove('hidden');
+            teaseBox.textContent = teaseMessages[thinkCount % teaseMessages.length];
+            
+            // Make the "Yes" button slightly larger & more inviting each time
+            const scale = Math.min(1 + (thinkCount + 1) * 0.06, 1.25);
+            yesBtn.style.transform = `scale(${scale})`;
+
+            // Playfully nudge the "Think" button
+            const randomX = (Math.random() - 0.5) * 30;
+            const randomY = (Math.random() - 0.5) * 16;
+            thinkBtn.style.transform = `translate(${randomX}px, ${randomY}px)`;
+
+            thinkCount++;
+            if (thinkCount >= 4) {
+                thinkBtn.textContent = "আচ্ছা ঠিক আছে, হ্যাঁ! 😅";
+                thinkBtn.onclick = acceptProposal;
+                thinkBtn.style.transform = "translate(0, 0)";
+            }
+        }
+
+        // ==========================================
+        // 5. ACCEPT PROPOSAL & CELEBRATION
+        // ==========================================
+        function acceptProposal() {
+            playGentleChime('celebrate');
+            
+            const proposalSection = document.getElementById('proposal-section');
+            const celebrationSection = document.getElementById('celebration-section');
+
+            // Set formatted Bengali date
+            const today = new Date();
+            const options = { year: 'numeric', month: 'long', day: 'numeric' };
+            document.getElementById('current-date').textContent = today.toLocaleDateString('bn-BD', options);
+
+            // Hide proposal card smoothly and show certificate
+            proposalSection.classList.add('hidden');
+            celebrationSection.classList.remove('hidden');
+
+            // Launch Confetti
+            fireConfetti();
+
+            setTimeout(() => {
+                celebrationSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 150);
+        }
+
+        function fireConfetti() {
+            if (typeof confetti === 'function') {
+                confetti({
+                    particleCount: 90,
+                    spread: 75,
+                    origin: { y: 0.6 },
+                    colors: ['#ec4899', '#f59e0b', '#8b5cf6', '#10b981']
+                });
+
+                setTimeout(() => {
+                    confetti({
+                        particleCount: 60,
+                        angle: 60,
+                        spread: 55,
+                        origin: { x: 0 }
+                    });
+                    confetti({
+                        particleCount: 60,
+                        angle: 120,
+                        spread: 55,
+                        origin: { x: 1 }
+                    });
+                }, 300);
+            }
+        }
+
+        // Copy message helper (using execCommand for iframe compatibility)
+        function copyCertificateText() {
+            const textToCopy = "হ্যাঁ আকাশ, আমি রাজি! আজ থেকে আমরা অফিসিয়াল বেস্ট ফ্রেন্ড! 🤝✨ — তোমার বেস্ট ফ্রেন্ড, লাবুনি আক্তার";
+            const tempInput = document.createElement('textarea');
+            tempInput.value = textToCopy;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                const feedback = document.getElementById('copy-feedback');
+                feedback.classList.remove('hidden');
+                playGentleChime('soft');
+                setTimeout(() => feedback.classList.add('hidden'), 4000);
+            } catch (err) {
+                // Fallback ignored
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        // Initialize on load
+        window.onload = function() {
+            createFloatingParticles();
+        };
+    </script>
+</body>
+</html>
